@@ -1,0 +1,43 @@
+train_dataset:
+  name:
+  - 'per_lead_normalised'
+  split: 'train'
+  shuffle_size: 32
+  batch_size: 32
+val_dataset:
+  name:
+  - 'per_lead_normalised'
+  split: 'validation'
+  shuffle_size: 16
+  batch_size: 16
+
+save_results_path: /users/wadh6616/VAE_single_lead/results/decoder/
+seed: 42
+epochs: 400
+latent_dimension: 12
+learning_rate: 0.002
+coefficients:
+  alpha: 1.0
+  beta: 2.0
+  gamma: 0.2
+
+early_stopping: 280
+reconstruction:
+  period_plot: 20
+  index_sample: [5,7,10,15,19,26]
+  lead: 'II'
+
+annealing:
+  alpha:
+    start_epoch: 0
+    raise_epochs: 20
+  beta:
+    start_epoch: 40
+    raise_epochs: 80
+  gamma:
+    start_epoch: 0
+    raise_epochs: 30
+
+
+
+# coefficients_raise: 20
